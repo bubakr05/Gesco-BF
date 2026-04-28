@@ -1,0 +1,5 @@
+*.zip
+/tmp
+/vendor
+/node_modules
+.env
