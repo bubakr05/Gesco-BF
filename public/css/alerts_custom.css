@@ -1,0 +1,48 @@
+/* --- CUSTOM SWEETALERT2 STYLES (GESCO-BF) --- */
+
+.swal2-popup.ag-swal-glass {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15) !important;
+    border-radius: 20px !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.swal2-title {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+    color: #1f2937 !important;
+}
+
+.swal2-html-container {
+    color: #4b5563 !important;
+}
+
+.swal2-styled.swal2-confirm {
+    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.05em !important;
+    padding: 10px 24px !important;
+}
+
+.swal2-styled.swal2-cancel {
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.8rem !important;
+    padding: 10px 24px !important;
+}
+
+/* --- TOASTS CUSTOMIZATION --- */
+.swal2-toast.ag-toast-glass {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(79, 70, 229, 0.2) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+    border-radius: 12px !important;
+}

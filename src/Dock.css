@@ -1,0 +1,101 @@
+.dock-outer {
+  margin: 0;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: 10px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  /* Let clicks pass through outside the dock */
+}
+
+/* Re-enable pointer events for the panel */
+.dock-panel {
+  pointer-events: auto;
+  position: relative;
+  /* Changed from absolute to play nice with flex centering */
+  display: flex;
+  align-items: flex-end;
+  width: fit-content;
+  gap: 1rem;
+  border-radius: 1rem;
+  background-color: rgba(6, 0, 16, 0.8);
+  /* Added transparency */
+  backdrop-filter: blur(10px);
+  border: 1px solid #333;
+  padding: 0 0.5rem 0.5rem;
+}
+
+.dock-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  outline: none;
+  color: #fff;
+  transition: background-color 0.2s;
+}
+
+.dock-item:hover {
+  background-color: #2a2a2a;
+}
+
+.dock-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.dock-icon svg {
+  width: 60%;
+  height: 60%;
+}
+
+.dock-label {
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  width: fit-content;
+  white-space: pre;
+  border-radius: 0.375rem;
+  border: 1px solid #333;
+  background-color: #060010;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  color: #fff;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Responsiveness for Mobile */
+@media (max-width: 600px) {
+  .dock-panel {
+    gap: 0.5rem;
+    padding: 0 0.3rem 0.3rem;
+    border-radius: 0.75rem;
+  }
+
+  .dock-outer {
+    padding-bottom: 5px;
+  }
+
+  /* We will also need to adjust the baseItemSize and magnification in App.jsx via props if possible, 
+     or just scale the entire dock here */
+  .dock-item {
+    border-radius: 8px;
+  }
+}

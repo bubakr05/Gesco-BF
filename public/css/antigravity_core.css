@@ -1,0 +1,257 @@
+/**
+ * antigravity_core.css - Global Design System
+ * Modern UI/UX with Antigravity effect optimized for Burkina Faso.
+ */
+
+:root {
+    /* Colors — unified amber palette */
+    --ag-primary: #F59E0B;
+    --ag-primary-dark: #D97706;
+    --ag-secondary: #059669;
+    --ag-success: #22c55e;
+    --ag-warning: #f59e0b;
+    --ag-danger: #ef4444;
+    --ag-info: #0ea5e9;
+    --ag-dark: #0f172a;
+    --ag-light: #f8fafc;
+
+    /* Glassmorphism (Normal) */
+    --ag-glass-bg: rgba(255, 255, 255, 0.75);
+    --ag-glass-border: rgba(255, 255, 255, 0.4);
+    --ag-glass-blur: blur(12px);
+
+    /* High Opacity Mode (Burkina Sun/High Brightness) */
+    --ag-high-opacity-bg: rgba(255, 255, 255, 0.95);
+    --ag-high-opacity-border: rgba(255, 255, 255, 1);
+
+    /* Shadows */
+    --ag-shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --ag-shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --ag-shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+    --ag-floating-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+    /* Border Radius */
+    --ag-radius-sm: 8px;
+    --ag-radius-md: 12px;
+    --ag-radius-lg: 20px;
+    --ag-radius-xl: 30px;
+
+    /* Gradients */
+    --ag-primary-gradient: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    --ag-secondary-gradient: linear-gradient(135deg, var(--ag-secondary) 0%, var(--ag-info) 100%);
+    --ag-success-gradient: linear-gradient(135deg, var(--ag-success) 0%, #10b981 100%);
+    --ag-danger-gradient: linear-gradient(135deg, var(--ag-danger) 0%, #f43f5e 100%);
+}
+
+/* Base Body Styles - Optimized for Offline (Modern System UI) */
+body {
+    /* Falling back to system fonts if 'Inter' is not loaded from Google CDN */
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    color: var(--ag-dark);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    /* Falling back to geometric system fonts if 'Outfit' is not loaded */
+    font-family: 'Outfit', "Segoe UI Semibold", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+}
+
+/* Utility Classes */
+
+/* AG Glass Card */
+.ag-glass {
+    background: var(--ag-glass-bg);
+    backdrop-filter: var(--ag-glass-blur);
+    -webkit-backdrop-filter: var(--ag-glass-blur);
+    border: 1px solid var(--ag-glass-border);
+    box-shadow: var(--ag-shadow-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    /* Maintain position for stretched-links */
+}
+
+/* High Visibility for Note Input and sunlight conditions */
+.ag-high-vis,
+.ag-high-vis input,
+.ag-high-vis select,
+.ag-high-vis table {
+    background: var(--ag-high-opacity-bg) !important;
+    border-color: var(--ag-high-opacity-border) !important;
+    opacity: 1 !important;
+}
+
+/* Hover effects */
+.ag-hover-float:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ag-shadow-lg);
+}
+
+.ag-hover-bright:hover {
+    filter: brightness(1.05);
+}
+
+/* Buttons */
+.ag-btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: var(--ag-radius-md);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.ag-btn-primary {
+    background: var(--ag-primary);
+    color: white;
+}
+
+.ag-btn-primary:hover {
+    background: var(--ag-primary-dark);
+    transform: scale(1.02);
+}
+
+/* Modern Student Item / Card */
+.ag-student-item {
+    border-left: 5px solid var(--ag-primary);
+    padding-left: 1rem;
+    background: white;
+    border-radius: var(--ag-radius-sm);
+    margin-bottom: 0.75rem;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .ag-glass {
+        backdrop-filter: none;
+        /* Perf on older mobile */
+        background: rgba(255, 255, 255, 0.9);
+        border-width: 2px;
+        /* Thicker borders for solar visibility */
+    }
+
+    .ag-btn {
+        min-height: 48px;
+        /* Touch target */
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Animations from Antigravity JS (Integration points) */
+/* --- PHYSICAL & GRAVITY COMPONENTS --- */
+
+/* The Physical Card: 3D Depth & Mass */
+.ag-physical {
+    background: var(--ag-high-opacity-bg);
+    border-bottom: 4px solid rgba(0, 0, 0, 0.15);
+    /* Visible thickness */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+/* Floating Animation with Shadow Reaction */
+.ag-gravity-float {
+    animation: ag-float 4s ease-in-out infinite;
+    position: relative;
+}
+
+/* Dynamic Shadow for Floating Objects */
+.ag-gravity-shadow {
+    position: absolute;
+    bottom: -20px;
+    left: 10%;
+    width: 80%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    filter: blur(8px);
+    transition: all 4s ease-in-out;
+    animation: ag-shadow-pulse 4s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes ag-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes ag-shadow-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+        filter: blur(8px);
+    }
+
+    50% {
+        transform: scale(0.7);
+        opacity: 0.4;
+        filter: blur(12px);
+    }
+}
+
+/* Specific Stat Card (Antigravity Style) */
+.ag-stat-card {
+    border-radius: var(--ag-radius-lg);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-width: 200px;
+}
+
+.ag-stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    background: var(--ag-primary-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ag-stat-label {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+@keyframes ag-fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,5 @@
+/* Ajout d'ombres portées aux cartes du dashboard */
+.card {
+    box-shadow: 4px 4px 8px rgba(16, 52, 150, 0.945);
+    
+}

@@ -1,0 +1,14 @@
+# Protéger le dossier des sauvegardes
+# Interdire l'accès web direct aux fichiers de sauvegarde
+
+Order Deny,Allow
+Deny from all
+
+# Empêcher le listing des fichiers
+Options -Indexes
+
+# Protection supplémentaire
+<FilesMatch "\.(sql|bak|backup)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

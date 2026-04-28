@@ -1,0 +1,55 @@
+libelle,niveau,sur_combien
+Mathématiques,CP1,20
+Français,CP1,20
+Récitation,CP1,10
+Lecture,CP1,20
+Écriture,CP1,20
+Dessin,CP1,10
+Éducation Physique,CP1,10
+Mathématiques,CP2,20
+Français,CP2,20
+Histoire-Géographie,CP2,20
+Sciences de la Vie et de la Terre,CP2,20
+Éducation Physique,CP2,10
+Éducation Civique,CP2,10
+Arts Plastiques,CP2,10
+Mathématiques,CE1,20
+Français,CE1,20
+Histoire-Géographie,CE1,20
+Sciences de la Vie et de la Terre,CE1,20
+Sciences Physiques,CE1,20
+Éducation Physique,CE1,10
+Éducation Civique,CE1,10
+Arts Plastiques,CE1,10
+Musique,CE1,10
+Mathématiques,CE2,20
+Français,CE2,20
+Histoire-Géographie,CE2,20
+Sciences de la Vie et de la Terre,CE2,20
+Sciences Physiques,CE2,20
+Anglais,CE2,20
+Éducation Physique,CE2,10
+Éducation Civique,CE2,10
+Arts Plastiques,CE2,10
+Musique,CE2,10
+Mathématiques,CM1,20
+Français,CM1,20
+Histoire-Géographie,CM1,20
+Sciences de la Vie et de la Terre,CM1,20
+Sciences Physiques,CM1,20
+Anglais,CM1,20
+Éducation Physique,CM1,10
+Éducation Civique,CM1,10
+Arts Plastiques,CM1,10
+Musique,CM1,10
+Mathématiques,CM2,20
+Français,CM2,20
+Histoire-Géographie,CM2,20
+Sciences de la Vie et de la Terre,CM2,20
+Sciences Physiques,CM2,20
+Anglais,CM2,20
+Éducation Physique,CM2,10
+Éducation Civique,CM2,10
+Arts Plastiques,CM2,10
+Musique,CM2,10
+Technologie,CM2,20

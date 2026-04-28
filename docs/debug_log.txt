@@ -1,0 +1,3 @@
+Active Year: YES (ID: 2, Lib: 2025-2026)
+Table finance_categories: EXISTS
+Columns: id, libelle, montant_standard, type, stock_actuel, annee_scolaires_id

@@ -1,0 +1,179 @@
+# ========================================
+# GESCO-BF - Configuration CRON pour Sauvegarde Automatique
+# ========================================
+
+# Ce fichier contient des exemples de configuration CRON pour automatiser
+# les sauvegardes de la base de données GESCO-BF.
+
+# ========================================
+# OPTION 1 : CRON Linux/Unix/Mac
+# ========================================
+
+# Format CRON : minute heure jour mois jour_semaine commande
+# * * * * * : Chaque minute
+# 0 8 * * 1 : Chaque lundi à 8h00
+
+# Exemple 1 : Sauvegarde chaque lundi à 8h00
+0 8 * * 1 /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# Exemple 2 : Sauvegarde chaque jour à 2h00 du matin
+0 2 * * * /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# Exemple 3 : Sauvegarde tous les lundis et vendredis à 8h00
+0 8 * * 1,5 /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# Exemple 4 : Avec redirection des logs
+0 8 * * 1 /usr/bin/php /chemin/vers/1gesco/backup_auto.php >> /var/log/gesco_backup.log 2>&1
+
+# ========================================
+# INSTALLATION DU CRON
+# ========================================
+
+# 1. Ouvrir l'éditeur crontab :
+#    crontab -e
+
+# 2. Ajouter une ligne parmi les exemples ci-dessus
+
+# 3. Sauvegarder et quitter (Ctrl+X, puis Y, puis Enter)
+
+# 4. Vérifier que le CRON est bien installé :
+#    crontab -l
+
+# ========================================
+# OPTION 2 : Tâche Planifiée Windows
+# ========================================
+
+# Créer une tâche planifiée qui exécute :
+# C:\wamp64\bin\php\php8.x.x\php.exe "C:\wamp64\www\1gesco\backup_auto.php"
+
+# Planification : Chaque lundi à 8h00
+
+# Étapes :
+# 1. Ouvrir "Planificateur de tâches"
+# 2. Créer une tâche de base
+# 3. Nom : GESCO-BF Sauvegarde Auto
+# 4. Déclencheur : Hebdomadaire, Lundi, 8h00
+# 5. Action : Démarrer un programme
+# 6. Programme : C:\wamp64\bin\php\php8.x.x\php.exe
+# 7. Arguments : "C:\wamp64\www\1gesco\backup_auto.php"
+# 8. Terminer
+
+# ========================================
+# OPTION 3 : Appel HTTP via CRON externe (cPanel, Plesk, etc.)
+# ========================================
+
+# URL à appeler :
+# https://votredomaine.com/1gesco/backup_auto.php?key=GESCO-BF-2025-BACKUP-SECRET
+
+# Dans cPanel :
+# 1. Aller dans "Tâches CRON"
+# 2. Choisir la fréquence : Hebdomadaire (Lundi à 8h00)
+# 3. Commande :
+#    curl -s "https://votredomaine.com/1gesco/backup_auto.php?key=GESCO-BF-2025-BACKUP-SECRET"
+#    OU
+#    wget -q -O - "https://votredomaine.com/1gesco/backup_auto.php?key=GESCO-BF-2025-BACKUP-SECRET"
+
+# ========================================
+# OPTION 4 : Service CRON externe (EasyCron, cron-job.org)
+# ========================================
+
+# 1. Créer un compte sur EasyCron.com ou cron-job.org
+# 2. Créer une nouvelle tâche CRON
+# 3. URL : https://votredomaine.com/1gesco/backup_auto.php?key=GESCO-BF-2025-BACKUP-SECRET
+# 4. Fréquence : Chaque lundi à 8h00
+# 5. Activer la tâche
+
+# ========================================
+# SÉCURITÉ
+# ========================================
+
+# ⚠️ IMPORTANT : Changez la clé secrète !
+#
+# Dans le fichier backup_auto.php, ligne 14 :
+# define('BACKUP_SECRET_KEY', 'VOTRE_CLE_UNIQUE_ICI');
+#
+# Utilisez une clé complexe et unique pour votre installation.
+
+# ========================================
+# VÉRIFICATION
+# ========================================
+
+# Pour vérifier que le CRON fonctionne :
+# 1. Consultez le fichier logs/backup_auto.log
+# 2. Vérifiez le dossier backups/ pour les nouveaux fichiers
+# 3. Consultez l'historique dans Maintenance → Système
+# 4. Vérifiez les emails de notification si configurés
+
+# ========================================
+# DÉPANNAGE
+# ========================================
+
+# Le CRON ne s'exécute pas ?
+
+# 1. Vérifier que PHP est accessible :
+#    which php
+#    /usr/bin/php -v
+
+# 2. Vérifier les chemins absolus :
+#    pwd (dans le dossier 1gesco)
+
+# 3. Vérifier les permissions :
+#    chmod +x backup_auto.php
+
+# 4. Tester manuellement :
+#    php /chemin/vers/1gesco/backup_auto.php
+
+# 5. Consulter les logs du système :
+#    tail -f /var/log/syslog (Linux)
+#    tail -f /var/log/cron.log (Linux)
+
+# 6. Vérifier les logs GESCO-BF :
+#    tail -f logs/backup_auto.log
+
+# ========================================
+# EXEMPLES DE FRÉQUENCES
+# ========================================
+
+# Chaque jour à 2h00 du matin
+# 0 2 * * * /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# Tous les lundis à 8h00
+# 0 8 * * 1 /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# Tous les jours de la semaine (lundi-vendredi) à 7h00
+# 0 7 * * 1-5 /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# Le 1er de chaque mois à 3h00
+# 0 3 1 * * /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# Toutes les 6 heures
+# 0 */6 * * * /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# Tous les dimanches à 23h00
+# 0 23 * * 0 /usr/bin/php /chemin/vers/1gesco/backup_auto.php
+
+# ========================================
+# RECOMMANDATIONS
+# ========================================
+
+# ✅ Fréquence recommandée : Hebdomadaire (ex: chaque lundi)
+# ✅ Heure recommandée : Tôt le matin (2h-8h) quand peu d'activité
+# ✅ Conservation : 10 dernières sauvegardes minimum
+# ✅ Vérifiez régulièrement que ça fonctionne
+# ✅ Testez la restauration d'une sauvegarde
+# ✅ Stockez aussi les sauvegardes hors serveur
+
+# ========================================
+# SUPPORT
+# ========================================
+
+# Pour plus d'aide :
+# - Consultez GUIDE_FONCTIONNALITES_MAINTENANCE.md
+# - Visitez maintenance.php dans l'application
+# - Exécutez setup_backup_auto.php pour les instructions
+
+# ========================================
+# Version : 1.0
+# Date : 07 Janvier 2025
+# Application : GESCO-BF
+# ========================================

@@ -1,0 +1,501 @@
+/* ======================================================================
+   GESCO-BF — UX Enhancements
+   Composants UX globaux : breadcrumb, empty states, bottom nav, skeletons
+   ====================================================================== */
+
+/* ── 1. BREADCRUMB ─────────────────────────────────────── */
+.ag-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.ag-breadcrumb a {
+    color: var(--gray-500);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.ag-breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.ag-breadcrumb .sep {
+    color: var(--gray-300);
+    font-size: 10px;
+}
+
+.ag-breadcrumb .current {
+    color: var(--dark);
+    font-weight: 500;
+}
+
+/* ── 2. PAGE HEADER STANDARDISÉ ───────────────────────── */
+.ag-page-header {
+    margin-bottom: 28px;
+    padding-top: 8px;
+}
+
+.ag-page-header h1 {
+    font-size: 22px !important;
+    font-weight: 600 !important;
+    color: var(--dark) !important;
+    margin-bottom: 2px !important;
+    letter-spacing: -0.02em;
+}
+
+.ag-page-header .subtitle {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+.ag-page-header .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ── 3. EMPTY STATES ───────────────────────────────────── */
+.ag-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    border-radius: 16px;
+    background: white;
+    border: 1.5px dashed var(--gray-200);
+}
+
+.ag-empty-state .empty-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--gray-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 28px;
+    color: var(--gray-300);
+}
+
+.ag-empty-state h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.ag-empty-state p {
+    font-size: 13px;
+    color: var(--gray-500);
+    max-width: 320px;
+    margin: 0 auto 20px;
+}
+
+/* ── 4. SKELETON LOADERS ───────────────────────────────── */
+.ag-skeleton {
+    background: linear-gradient(90deg,
+        var(--gray-100) 25%,
+        var(--gray-200) 50%,
+        var(--gray-100) 75%
+    );
+    background-size: 400% 100%;
+    animation: ag-skeleton-wave 1.5s ease infinite;
+    border-radius: 6px;
+}
+
+@keyframes ag-skeleton-wave {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.ag-skeleton-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--gray-100);
+}
+
+.ag-skeleton-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+}
+
+.ag-skeleton-text {
+    flex: 1;
+}
+
+.ag-skeleton-line {
+    height: 12px;
+    margin-bottom: 6px;
+}
+
+.ag-skeleton-line:last-child {
+    width: 60%;
+    margin-bottom: 0;
+}
+
+/* ── 5. BOTTOM NAV MOBILE ──────────────────────────────── */
+.ag-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--gray-200);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    padding: 6px 0;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+.ag-bottom-nav-items {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+}
+
+.ag-bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 4px;
+    text-decoration: none;
+    color: var(--gray-500);
+    border-radius: 10px;
+    transition: color 0.15s ease;
+    min-width: 0;
+    position: relative;
+}
+
+.ag-bottom-nav-item i {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.ag-bottom-nav-item span {
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.ag-bottom-nav-item.active {
+    color: var(--primary);
+}
+
+.ag-bottom-nav-item.active i {
+    color: var(--primary);
+}
+
+.ag-bottom-nav-item:hover {
+    color: var(--primary);
+    background: rgba(245, 158, 11, 0.06);
+}
+
+.ag-bottom-nav-badge {
+    position: absolute;
+    top: 2px;
+    right: 50%;
+    transform: translateX(calc(50% + 8px));
+    background: var(--danger);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+}
+
+@media (max-width: 991px) {
+    .ag-bottom-nav {
+        display: block;
+    }
+
+    /* Ajouter du padding bas au contenu pour éviter que le bottom nav cache le contenu */
+    body {
+        padding-bottom: 72px !important;
+    }
+
+    /* Cacher le dock macOS sur mobile — bottom nav le remplace */
+    .gesco-dock-container,
+    #dockTriggerZone {
+        display: none !important;
+    }
+}
+
+/* ── 6. NAVBAR ACTIVE INDICATOR ────────────────────────── */
+.navbar-glass .nav-link[aria-current="page"] {
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+}
+
+.navbar-glass .nav-link[aria-current="page"]::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    margin-top: 2px;
+}
+
+/* ── 7. ANIMATION UNIVERSELLE ──────────────────────────── */
+.ag-animate-up {
+    animation: ag-slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ag-animate-up:nth-child(2) { animation-delay: 0.06s; }
+.ag-animate-up:nth-child(3) { animation-delay: 0.12s; }
+.ag-animate-up:nth-child(4) { animation-delay: 0.18s; }
+
+@keyframes ag-slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── 8. BOUTON RETOUR GLOBAL ────────────────────────────── */
+.btn-back-global {
+    background: white !important;
+    border: 1px solid var(--gray-200) !important;
+    color: var(--gray-700) !important;
+    font-weight: 500;
+    font-size: 13px;
+    border-radius: 10px !important;
+    padding: 6px 14px !important;
+    transition: all 0.2s ease;
+}
+
+.btn-back-global:hover {
+    border-color: var(--primary) !important;
+    color: var(--primary) !important;
+    transform: translateX(-2px);
+}
+
+/* ── 9. STAT KPI CARDS ──────────────────────────────────── */
+.ag-kpi-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.ag-kpi-card:hover {
+    border-color: var(--primary-glow);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.ag-kpi-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.ag-kpi-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.ag-kpi-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gray-500);
+}
+
+/* ── 10. FORMULAIRE STEPPER ──────────────────────────────── */
+.ag-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 28px;
+    position: relative;
+}
+
+.ag-stepper::before {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    background: var(--gray-200);
+    z-index: 0;
+}
+
+.ag-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.ag-step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-400);
+    transition: all 0.2s ease;
+}
+
+.ag-step.active .ag-step-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+.ag-step.done .ag-step-circle {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+}
+
+.ag-step-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray-400);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.ag-step.active .ag-step-label {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ── 11. COUNTER ANIMATION ────────────────────────────── */
+.ag-count-up {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+/* ── 12. SECTION DIVIDERS ──────────────────────────────── */
+.ag-section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 20px;
+    color: var(--gray-500);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.ag-section-divider::before,
+.ag-section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-200);
+}
+
+/* ── 13. QUICK SEARCH OVERLAY ──────────────────────────── */
+.ag-search-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    z-index: 500;
+    max-height: 320px;
+    overflow-y: auto;
+    animation: ag-slideUp 0.2s ease;
+}
+
+.ag-search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: var(--dark);
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.1s ease;
+}
+
+.ag-search-result-item:last-child {
+    border-bottom: none;
+}
+
+.ag-search-result-item:hover {
+    background: var(--bg-soft);
+}
+
+.ag-search-result-item .result-avatar {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background: var(--primary-glow);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.ag-search-result-item .result-name {
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.ag-search-result-item .result-meta {
+    font-size: 11px;
+    color: var(--gray-500);
+}

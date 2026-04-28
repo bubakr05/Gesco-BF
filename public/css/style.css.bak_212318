@@ -1,0 +1,12 @@
+body {
+    margin: 0;
+}
+
+.flash-card {
+    transition: transform 0.3s ease-in-out;
+    transform: scale(1);
+}
+
+.flash-card:hover {
+    transform: scale(1.05);
+}
